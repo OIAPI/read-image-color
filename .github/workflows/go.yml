@@ -2,7 +2,7 @@ name: QRCode-Server
 
 on:
   push:
-    branches: [ master ]
+    branches: [ main ]
     tags: [ 'v*.*.*' ]  # 匹配语义化版本 Tag（如 v1.0.0）
   pull_request:
     branches: [ master ]
