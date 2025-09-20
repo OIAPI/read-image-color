@@ -14,6 +14,7 @@ import (
 )
 
 // HSV 颜色模型结构体（仅保留数值字段）
+
 type HSV struct {
 	H float64 // 色调（0-360°）
 	S float64 // 饱和度（0-100%）
@@ -22,22 +23,22 @@ type HSV struct {
 
 // Stat 颜色统计结构体（无颜色名称，仅量化信息）
 type Stat struct {
-	Count		int	   `json:"count"`		 // 像素数量
-	Ratio		float64   `json:"ratio"`		 // 占比（%）
-	RepresentRGB [3]int	`json:"represent_rgb"` // 代表RGB值
-	RepresentHex string	`json:"represent_hex"` // 代表16进制码
-	RepresentHSV HSV	   `json:"represent_hsv"` // 代表HSV值
+	Count        int     `json:"count"`         // 像素数量
+	Ratio        float64 `json:"ratio"`         // 占比（%）
+	RepresentRGB [3]int  `json:"represent_rgb"` // 代表RGB值
+	RepresentHex string  `json:"represent_hex"` // 代表16进制码
+	RepresentHSV HSV     `json:"represent_hsv"` // 代表HSV值
 }
 
 // Result 输出结构体（无颜色名称，仅量化结果）
 type Result struct {
-	ImagePath	string   `json:"image_path"`	// 图片路径
-	ProcessSize  int	  `json:"process_size"`  // 处理尺寸（N x N）
-	TotalPixel   int	  `json:"total_pixel"`   // 总像素数
-	AvgRGB	   [3]int   `json:"avg_rgb"`	   // 整体平均RGB
-	AvgHex	   string   `json:"avg_hex"`	   // 整体平均16进制
-	AvgHSV	   HSV	  `json:"avg_hsv"`	   // 整体平均HSV
-	MainStats	[]Stat   `json:"main_stats"`	// 核心颜色统计（最多8种，占比≥3%）
+	ImagePath   string `json:"image_path"`   // 图片路径
+	ProcessSize int    `json:"process_size"` // 处理尺寸（N x N）
+	TotalPixel  int    `json:"total_pixel"`  // 总像素数
+	AvgRGB      [3]int `json:"avg_rgb"`      // 整体平均RGB
+	AvgHex      string `json:"avg_hex"`      // 整体平均16进制
+	AvgHSV      HSV    `json:"avg_hsv"`      // 整体平均HSV
+	MainStats   []Stat `json:"main_stats"`   // 核心颜色统计（最多8种，占比≥3%）
 }
 
 // RGBToHex：RGB转16进制（如 [255,127,0] → #FF7F00）
@@ -109,10 +110,10 @@ func GetImageData(imgPath string) ([][3]int, []HSV, uint, error) {
 		return nil, nil, 0, fmt.Errorf("打开失败：%w", err)
 	}
 	defer func() {
-	 if closeErr := file.Close(); closeErr != nil {
-		 fmt.Printf("⚠️  关闭图片文件时警告：%v\n", closeErr)
-	 }
- }()
+		if closeErr := file.Close(); closeErr != nil {
+			fmt.Printf("⚠️  关闭图片文件时警告：%v\n", closeErr)
+		}
+	}()
 
 	img, imgFormat, err := image.Decode(file)
 	if err != nil {
@@ -157,13 +158,13 @@ func GetMainStats(rgbArr [][3]int, hsvArr []HSV) ([]Stat, [3]int, string, HSV) {
 
 	// 按HSV近似聚类（简化：按Hue区间聚类，每15°一个区间，共24类）
 	type tempStat struct {
-		count	int
-		sumR	 int
-		sumG	 int
-		sumB	 int
-		sumH	 float64
-		sumS	 float64
-		sumV	 float64
+		count int
+		sumR  int
+		sumG  int
+		sumB  int
+		sumH  float64
+		sumS  float64
+		sumV  float64
 	}
 	// 用Hue区间作为key（0-15°,15-30°,...345-360°），共24个区间
 	statMap := make(map[int]tempStat)
@@ -236,8 +237,8 @@ func GetMainStats(rgbArr [][3]int, hsvArr []HSV) ([]Stat, [3]int, string, HSV) {
 		}
 
 		mainStats = append(mainStats, Stat{
-			Count:		temp.count,
-			Ratio:		round1(ratio),
+			Count:        temp.count,
+			Ratio:        round1(ratio),
 			RepresentRGB: repRGB,
 			RepresentHex: repHex,
 			RepresentHSV: repHSV,
@@ -257,7 +258,7 @@ func GetMainStats(rgbArr [][3]int, hsvArr []HSV) ([]Stat, [3]int, string, HSV) {
 
 // round1：保留1位小数（四舍五入）
 func round1(num float64) float64 {
-	return float64(int(num*10 + 0.5)) / 10
+	return float64(int(num*10+0.5)) / 10
 }
 
 // max3f：计算3个float64的最大值
@@ -287,8 +288,8 @@ func min3f(a, b, c float64) float64 {
 func main() {
 	// 命令行参数定义
 	var (
-		imgPath	 string // 图片路径（必填）
-		scaleSize   uint   // 手动缩放尺寸（可选）
+		imgPath      string // 图片路径（必填）
+		scaleSize    uint   // 手动缩放尺寸（可选）
 		outputFormat string // 输出格式（human/json）
 	)
 	flag.StringVar(&imgPath, "path", "", "图片路径（必填，示例：./test.jpg）")
@@ -337,10 +338,10 @@ func main() {
 			os.Exit(1)
 		}
 		defer func() {
-		 if closeErr := file.Close(); closeErr != nil {
-			 fmt.Printf("⚠️  关闭图片文件时警告：%v\n", closeErr)
-		 }
-	 }()
+			if closeErr := file.Close(); closeErr != nil {
+				fmt.Printf("⚠️  关闭图片文件时警告：%v\n", closeErr)
+			}
+		}()
 
 		img, _, err := image.Decode(file)
 		if err != nil {
@@ -368,23 +369,23 @@ func main() {
 
 	// 构建输出结果
 	result := Result{
-		ImagePath:	imgPath,
-		ProcessSize:  int(autoScale),
-		TotalPixel:   len(rgbArr),
-		AvgRGB:	   avgRGB,
-		AvgHex:	   avgHex,
-		AvgHSV:	   avgHSV,
-		MainStats:	mainStats,
+		ImagePath:   imgPath,
+		ProcessSize: int(autoScale),
+		TotalPixel:  len(rgbArr),
+		AvgRGB:      avgRGB,
+		AvgHex:      avgHex,
+		AvgHSV:      avgHSV,
+		MainStats:   mainStats,
 	}
 
 	// 输出
 	if outputFormat == "json" {
 		jsonData, err := json.MarshalIndent(result, "", "  ")
-	if err != nil {
-		fmt.Printf("❌ JSON序列化失败：%v\n", err)
-		os.Exit(1)
-	}
-	fmt.Println(string(jsonData))
+		if err != nil {
+			fmt.Printf("❌ JSON序列化失败：%v\n", err)
+			os.Exit(1)
+		}
+		fmt.Println(string(jsonData))
 	} else {
 		// 友好阅读模式：仅展示量化数据（RGB/HEX/HSV/占比），无任何颜色名称
 		fmt.Println("======================================")
@@ -397,7 +398,7 @@ func main() {
 		fmt.Printf("   - 平均HEX：%s\n", result.AvgHex)
 		fmt.Printf("   - 平均HSV：[H:%.1f°, S:%.1f%%, V:%.1f%%]\n",
 			result.AvgHSV.H, result.AvgHSV.S, result.AvgHSV.V)
-	
+
 		// 输出核心统计列表（按占比排序，无颜色名称）
 		if len(result.MainStats) > 0 {
 			fmt.Printf("\n🏆 核心颜色统计（共 %d 种，占比≥3%%）：\n", len(result.MainStats))

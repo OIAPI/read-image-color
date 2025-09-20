@@ -1,4 +1,4 @@
-name: QRCode-Server
+name: Read-Image-Color
 
 on:
   push:
