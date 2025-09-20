@@ -5,7 +5,7 @@ on:
     branches: [ main ]
     tags: [ 'v*.*.*' ]  # 匹配语义化版本 Tag（如 v1.0.0）
   pull_request:
-    branches: [ master ]
+    branches: [ main ]
 
 permissions:
   contents: write
